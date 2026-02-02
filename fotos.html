@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestras Fotos - Kaori 16 Años ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF4500;
+            --secondary: #FFD700;
+            --accent: #FF6347;
+            --dark: #1a0a0a;
+            --darker: #2e1a1a;
+            --darkest: #3e1616;
+            --light: rgba(255, 255, 255, 0.9);
+            --light-transparent: rgba(255, 255, 255, 0.1);
+            --border-color: rgba(255, 69, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 50%, var(--darkest) 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Estrellas de fondo AMARILLAS */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #FFD700;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        .star.small { width: 1px; height: 1px; }
+        .star.medium { width: 2px; height: 2px; }
+        .star.large { width: 3px; height: 3px; }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Header profesional */
+        .gallery-header {
+            text-align: center;
+            padding: 40px 20px 30px;
+            position: relative;
+            background: linear-gradient(180deg, 
+                rgba(46, 26, 26, 0.95) 0%,
+                rgba(46, 26, 26, 0.8) 100%);
+            backdrop-filter: blur(15px);
+            border-bottom: 2px solid var(--border-color);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .gallery-header {
+                padding: 30px 15px 25px;
+            }
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 25px;
+            top: 30px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(15px);
+            border: 2px solid var(--border-color);
+            font-size: 0.95em;
+            font-weight: 500;
+            z-index: 10;
+        }
+
+        @media (max-width: 768px) {
+            .back-btn {
+                position: relative;
+                left: 0;
+                top: 0;
+                margin-bottom: 20px;
+                display: inline-flex;
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 69, 0, 0.15);
+            transform: translateX(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(255, 69, 0, 0.2);
+        }
+
+        .gallery-title {
+            font-size: 2.8em;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 15px 0 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-title {
+                font-size: 2.2em;
+                letter-spacing: 1px;
+                margin-top: 10px;
+            }
+        }
+
+        .gallery-subtitle {
+            font-size: 1.1em;
+            color: rgba(255, 255, 255, 0.75);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-subtitle {
+                font-size: 1em;
+                padding: 0 15px;
+            }
+        }
+
+        /* Galería profesional con bordes */
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-container {
+                padding: 20px 15px;
+            }
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+                padding: 5px;
+            }
+        }
+
+        /* Tarjetas de fotos profesionales con bordes */
+        .photo-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            border: 2px solid var(--border-color);
+            backdrop-filter: blur(15px);
+            height: 320px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.2),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .photo-card {
+                height: 220px;
+                border-radius: 15px;
+                border-width: 2px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .photo-card {
+                height: 200px;
+                border-radius: 12px;
+            }
+        }
+
+        /* Efecto hover profesional - solo se activa con click intencional */
+        .photo-card:hover:not(.tapped) {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.3),
+                0 0 30px rgba(255, 69, 0, 0.25),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+        /* Efecto de click/tap */
+        .photo-card.tapped {
+            transform: scale(0.98);
+            transition: transform 0.1s ease;
+        }
+
+        .photo-frame {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        /* Contenedor interno para mantener proporción */
+        .photo-container {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 12px;
+            position: relative;
+            background: linear-gradient(45deg, var(--darker), var(--darkest));
+        }
+
+        .photo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+
+        .photo-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1em;
+            z-index: 2;
+            box-shadow: 
+                0 5px 15px rgba(0, 0, 0, 0.3),
+                0 0 0 2px rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+        }
+
+        @media (max-width: 768px) {
+            .photo-number {
+                width: 34px;
+                height: 34px;
+                font-size: 0.85em;
+                top: 15px;
+                right: 15px;
+            }
+        }
+
+        /* Loading profesional SIN texto */
+        .loading-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--darker), var(--darkest));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            color: var(--light-transparent);
+        }
+
+        /* Sección de mensaje actualizado */
+        .gallery-message {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 40px;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.05) 0%,
+                rgba(255, 69, 0, 0.05) 100%);
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid var(--border-color);
+            backdrop-filter: blur(20px);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.25),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .gallery-message {
+                margin: 40px auto;
+                padding: 30px 25px;
+                border-radius: 18px;
+            }
+        }
+
+        .message-icon {
+            font-size: 2.5em;
+            color: var(--secondary);
+            margin-bottom: 25px;
+        }
+
+        .message-text {
+            font-size: 1.15em;
+            line-height: 1.7;
+            color: var(--light);
+            font-weight: 300;
+        }
+
+        @media (max-width: 768px) {
+            .message-text {
+                font-size: 1.05em;
+                line-height: 1.6;
+            }
+        }
+
+        .message-text p {
+            margin-bottom: 20px;
+        }
+
+        .message-text strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .message-emoji {
+            font-size: 1.5em;
+            display: block;
+            margin-top: 20px;
+        }
+
+        /* Control de música profesional */
+        .music-player {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            .music-player {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        .music-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.4),
+                0 0 0 2px rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid white;
+        }
+
+        @media (max-width: 768px) {
+            .music-btn {
+                width: 55px;
+                height: 55px;
+                font-size: 1.4em;
+            }
+        }
+
+        .music-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.3), 
+                transparent);
+            transition: left 0.5s;
+        }
+
+        .music-btn:hover::before {
+            left: 100%;
+        }
+
+        .music-btn:hover, .music-btn:active {
+            transform: scale(1.1);
+            box-shadow: 
+                0 15px 40px rgba(255, 69, 0, 0.5),
+                0 0 0 2px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Footer profesional */
+        .gallery-footer {
+            text-align: center;
+            padding: 35px 20px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9em;
+            border-top: 2px solid var(--border-color);
+            margin-top: 50px;
+            background: rgba(26, 10, 10, 0.7);
+            backdrop-filter: blur(15px);
+            font-weight: 300;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-footer {
+                padding: 25px 15px;
+                margin-top: 40px;
+                font-size: 0.85em;
+            }
+        }
+
+        /* Lightbox profesional */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.97);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 85%;
+            object-fit: contain;
+            border-radius: 15px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                0 0 0 2px var(--border-color);
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox.active .lightbox-img {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 25px;
+            right: 30px;
+            color: white;
+            font-size: 2em;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--border-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 2001;
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            .lightbox-close {
+                top: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 1.5em;
+            }
+        }
+
+        .lightbox-close:hover {
+            background: var(--primary);
+            transform: rotate(90deg);
+            border-color: white;
+        }
+
+        .lightbox-nav {
+            position: fixed;
+            width: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 30px;
+            z-index: 2001;
+        }
+
+        @media (max-width: 768px) {
+            .lightbox-nav {
+                padding: 0 20px;
+            }
+        }
+
+        .nav-btn {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--border-color);
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            .nav-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3em;
+            }
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+            transform: scale(1.1);
+            border-color: white;
+        }
+
+        .lightbox-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 1.1em;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 10px 25px;
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            border: 2px solid var(--border-color);
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .lightbox-counter {
+                bottom: 25px;
+                font-size: 1em;
+                padding: 8px 20px;
+            }
+        }
+
+        /* Instrucciones para móviles */
+        .mobile-instruction {
+            display: none;
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 0.95em;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--border-color);
+            text-align: center;
+            max-width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .mobile-instruction {
+                display: block;
+                animation: fadeInUp 0.5s ease;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* Animación de entrada profesional */
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .photo-card {
+            animation: cardEntrance 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        /* Desplazamiento suave */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Prevenir selección de texto */
+        .photo-card, .lightbox-img {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <audio id="birthdaySong" loop>
+        <source src="cancion.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="closeLightbox">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="lightbox-nav">
+            <button class="nav-btn" id="prevBtn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="nav-btn" id="nextBtn">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="lightbox-counter" id="lightboxCounter">1 / 8</div>
+        <div class="lightbox-content">
+            <img class="lightbox-img" id="lightboxImg" src="" alt="" loading="eager">
+        </div>
+    </div>
+
+    <div class="mobile-instruction" id="mobileInstruction">
+        <i class="fas fa-hand-pointer"></i> Toca para ver foto completa
+        <br>
+        <small>Desliza para navegar entre fotos</small>
+    </div>
+
+    <div class="stars" id="stars"></div>
+
+    <div class="gallery-header">
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> VOLVER AL INICIO
+        </a>
+        <h1 class="gallery-title">NUESTROS MOMENTOS</h1>
+        <p class="gallery-subtitle">Fotos de recuerdo que nos tomamos los 2 juntos compartiendo momentos felices</p>
+    </div>
+
+    <div class="gallery-container">
+        <div class="photo-grid">
+            <div class="photo-card" data-index="0" style="animation-delay: 0.1s">
+                <div class="photo-number">01</div>
+                <div class="photo-frame">
+                    <div class="photo-container">
+                        <img src="foto1.jpg" alt="Foto 1" class="photo-img" loading="lazy" onerror="this.style.display='none';">
+                    </div>
+                </div>
+            </div>
+
+            <div class="photo-card" data-index="1" style="animation-delay: 0.2s">
+                <div class="photo-number">02</div>
+                <div class="photo-frame">
+                    <div class="photo-container">
+                        <img src="foto2.jpg" alt="Foto 2" class="photo-img" loading="lazy" onerror="this.style.display='none';">
+                    </div>
+                </div>
+            </div>
+
+            <div class="photo-card" data-index="2" style="animation-delay: 0.3s">
+                <div class="photo-number">03</div>
+                <div class="photo-frame">
+                    <div class="photo-container">
+                        <img src="foto3.jpg" alt="Foto 3" class="photo-img" loading="lazy" onerror="this.style.display='none';">
+                    </div>
+                </div>
+            </div>
+
+            <div class="photo-card" data-index="3" style="animation-delay: 0.4s">
+                <div class="photo-number">04</div>
+                <div class="photo-frame">
+                    <div class="photo-container">
+                        <img src="foto4.jpg" alt="Foto 4" class="photo-img" loading="lazy" onerror="this.style.display='none';">
+                    </div>
+                </div>
+            </div>
+
+            <div class="photo-card" data-index="4" style="animation-delay: 0.5s">
+                <div class="photo-number">05</div>
+                <div class="photo-frame">
+                    <div class="photo-container">
+                        <img src="foto5.jpg" alt="Foto 5" class="photo-img" loading="lazy" onerror="this.style.display='none';">
+                    </div>
+                </div>
+            </div>
+
+            <div class="photo-card" data-index="5" style="animation-delay: 0.6s">
+                <div class="photo-number">06</div>
+                <div class="photo-frame">
+                    <div class="photo-container">
+                        <img src="foto6.jpg" alt="Foto 6" class="photo-img" loading="lazy" onerror="this.style.display='none';">
+                    </div>
+                </div>
+            </div>
+
+            <div class="photo-card" data-index="6" style="animation-delay: 0.7s">
+                <div class="photo-number">07</div>
+                <div class="photo-frame">
+                    <div class="photo-container">
+                        <img src="foto7.jpg" alt="Foto 7" class="photo-img" loading="lazy" onerror="this.style.display='none';">
+                    </div>
+                </div>
+            </div>
+
+            <div class="photo-card" data-index="7" style="animation-delay: 0.8s">
+                <div class="photo-number">08</div>
+                <div class="photo-frame">
+                    <div class="photo-container">
+                        <img src="foto8.jpg" alt="Foto 8" class="photo-img" loading="lazy" onerror="this.style.display='none';">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-message">
+            <div class="message-icon">
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="message-text">
+                <p>Estas son algunas fotitos de recuerdo donde estábamos juntos, tal como ahora y siempre mi chocolatita con mermeladita limoncito Chantilly y pepitas de sandía ñam ñam 🌟❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="gallery-footer">
+        <p>Galería especial para Kaori en su 16° cumpleaños</p>
+        <p>Recuerdos que duran para siempre</p>
+    </div>
+
+    <div class="music-player">
+        <button class="music-btn" id="playButton">
+            <i class="fas fa-music"></i>
+        </button>
+    </div>
+
+    <script>
+        // Variables globales
+        let currentIndex = 0;
+        let isMobile = window.innerWidth <= 768;
+        let isLightboxOpen = false;
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        // Crear estrellas de fondo AMARILLAS
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = isMobile ? 80 : 150;
+            
+            starsContainer.innerHTML = '';
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // Tamaños aleatorios
+                const sizes = ['small', 'medium', 'large'];
+                star.classList.add(sizes[Math.floor(Math.random() * sizes.length)]);
+                
+                // Color amarillo con variaciones
+                const yellowShades = ['#FFD700', '#FFEC8B', '#FFFACD', '#FFEF00'];
+                star.style.backgroundColor = yellowShades[Math.floor(Math.random() * yellowShades.length)];
+                
+                // Posición aleatoria
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 100}vh`;
+                
+                // Retraso de animación
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                star.style.animationDuration = `${Math.random() * 2 + 1.5}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Lightbox profesional
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCounter = document.getElementById('lightboxCounter');
+        const closeLightbox = document.getElementById('closeLightbox');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const photoCards = document.querySelectorAll('.photo-card');
+        const mobileInstruction = document.getElementById('mobileInstruction');
+        
+        // Ocultar instrucciones después de 5 segundos
+        if (isMobile) {
+            setTimeout(() => {
+                mobileInstruction.style.opacity = '0';
+                setTimeout(() => {
+                    mobileInstruction.style.display = 'none';
+                }, 500);
+            }, 5000);
+        }
+        
+        // Abrir lightbox
+        function openLightbox(index) {
+            const img = photoCards[index].querySelector('.photo-img');
+            if (img && img.src && !img.src.includes('data:')) {
+                currentIndex = index;
+                lightboxImg.src = img.src;
+                lightboxCounter.textContent = `${currentIndex + 1} / ${photoCards.length}`;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                isLightboxOpen = true;
+                
+                // Ocultar controles en móviles
+                if (isMobile) {
+                    document.querySelector('.music-player').style.opacity = '0';
+                    mobileInstruction.style.display = 'none';
+                }
+            }
+        }
+        
+        // Cerrar lightbox
+        function closeLightboxFunc() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            isLightboxOpen = false;
+            
+            // Mostrar controles en móviles
+            if (isMobile) {
+                setTimeout(() => {
+                    document.querySelector('.music-player').style.opacity = '1';
+                }, 300);
+            }
+            
+            // Quitar clase tapped de todas las tarjetas
+            photoCards.forEach(card => {
+                card.classList.remove('tapped');
+            });
+        }
+        
+        // Navegación de lightbox
+        function navigate(direction) {
+            currentIndex = (currentIndex + direction + photoCards.length) % photoCards.length;
+            const img = photoCards[currentIndex].querySelector('.photo-img');
+            if (img && img.src && !img.src.includes('data:')) {
+                lightboxImg.src = img.src;
+                lightboxCounter.textContent = `${currentIndex + 1} / ${photoCards.length}`;
+            }
+        }
+        
+        // Detección de gestos táctiles para evitar abrir accidentalmente
+        photoCards.forEach((card, index) => {
+            let tapStartTime = 0;
+            let tapStartX = 0;
+            let tapStartY = 0;
+            
+            // Touch start
+            card.addEventListener('touchstart', (e) => {
+                tapStartTime = Date.now();
+                tapStartX = e.touches[0].clientX;
+                tapStartY = e.touches[0].clientY;
+                card.classList.add('tapped');
+            }, { passive: true });
+            
+            // Touch end
+            card.addEventListener('touchend', (e) => {
+                const tapEndTime = Date.now();
+                const tapDuration = tapEndTime - tapStartTime;
+                
+                // Solo abrir si fue un tap rápido (menos de 300ms)
+                // y con poco movimiento (menos de 10px)
+                if (tapDuration < 300) {
+                    const touch = e.changedTouches[0];
+                    const deltaX = Math.abs(touch.clientX - tapStartX);
+                    const deltaY = Math.abs(touch.clientY - tapStartY);
+                    
+                    if (deltaX < 10 && deltaY < 10) {
+                        // Fue un tap intencional, abrir lightbox
+                        openLightbox(index);
+                    }
+                }
+                
+                // Quitar clase tapped después de un tiempo
+                setTimeout(() => {
+                    card.classList.remove('tapped');
+                }, 150);
+            }, { passive: true });
+            
+            // Touch move - prevenir scroll accidental
+            card.addEventListener('touchmove', (e) => {
+                const touch = e.touches[0];
+                const deltaX = Math.abs(touch.clientX - tapStartX);
+                const deltaY = Math.abs(touch.clientY - tapStartY);
+                
+                // Si se está desplazando, quitar clase tapped
+                if (deltaX > 10 || deltaY > 10) {
+                    card.classList.remove('tapped');
+                }
+            }, { passive: true });
+            
+            // Click de ratón (para desktop)
+            card.addEventListener('click', (e) => {
+                if (!isMobile) {
+                    openLightbox(index);
+                }
+            });
+        });
+        
+        // Event listeners para lightbox
+        closeLightbox.addEventListener('click', closeLightboxFunc);
+        prevBtn.addEventListener('click', () => navigate(-1));
+        nextBtn.addEventListener('click', () => navigate(1));
+        
+        // Navegación con teclado
+        document.addEventListener('keydown', (e) => {
+            if (!isLightboxOpen) return;
+            
+            switch(e.key) {
+                case 'Escape':
+                    closeLightboxFunc();
+                    break;
+                case 'ArrowLeft':
+                    navigate(-1);
+                    break;
+                case 'ArrowRight':
+                    navigate(1);
+                    break;
+            }
+        });
+        
+        // Swipe en lightbox para móviles
+        lightbox.addEventListener('touchstart', (e) => {
+            if (!isMobile) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        
+        lightbox.addEventListener('touchend', (e) => {
+            if (!isMobile || !isLightboxOpen) return;
+            
+            const touchEndX = e.changedTouches[0].clientX;
+            const touchEndY = e.changedTouches[0].clientY;
+            
+            const deltaX = touchEndX - touchStartX;
+            const deltaY = touchEndY - touchStartY;
+            
+            // Solo considerar swipe si el movimiento fue principalmente horizontal
+            if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
+                if (deltaX > 0) {
+                    // Swipe derecho - foto anterior
+                    navigate(-1);
+                } else {
+                    // Swipe izquierdo - foto siguiente
+                    navigate(1);
+                }
+            }
+        }, { passive: true });
+        
+        // Cerrar haciendo clic fuera de la imagen
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox || e.target.classList.contains('lightbox-content')) {
+                closeLightboxFunc();
+            }
+        });
+        
+        // Control de música MEJORADO para reproducción automática
+        document.addEventListener('DOMContentLoaded', function() {
+            const audio = document.getElementById('birthdaySong');
+            const playButton = document.getElementById('playButton');
+            let isPlaying = false;
+            
+            function startMusic() {
+                const playPromise = audio.play();
+                
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        isPlaying = true;
+                        playButton.innerHTML = '<i class="fas fa-music"></i>';
+                    }).catch(error => {
+                        isPlaying = false;
+                        playButton.innerHTML = '<i class="fas fa-play"></i>';
+                        
+                        document.addEventListener('click', function tryPlayOnInteraction() {
+                            audio.play().then(() => {
+                                isPlaying = true;
+                                playButton.innerHTML = '<i class="fas fa-music"></i>';
+                            }).catch(() => {
+                                isPlaying = false;
+                            });
+                            document.removeEventListener('click', tryPlayOnInteraction);
+                        }, { once: true });
+                    });
+                }
+            }
+            
+            audio.volume = 0.7;
+            audio.preload = 'auto';
+            
+            setTimeout(startMusic, 500);
+            
+            window.addEventListener('scroll', function tryPlayOnScroll() {
+                if (!isPlaying) {
+                    audio.play().then(() => {
+                        isPlaying = true;
+                        playButton.innerHTML = '<i class="fas fa-music"></i>';
+                    }).catch(() => {});
+                }
+                window.removeEventListener('scroll', tryPlayOnScroll);
+            }, { once: true });
+            
+            playButton.addEventListener('click', function() {
+                if (isPlaying) {
+                    audio.pause();
+                    playButton.innerHTML = '<i class="fas fa-play"></i>';
+                    isPlaying = false;
+                } else {
+                    audio.play();
+                    playButton.innerHTML = '<i class="fas fa-music"></i>';
+                    isPlaying = true;
+                }
+            });
+            
+            // Inicializar estrellas AMARILLAS
+            createStars();
+            
+            // Animaciones escalonadas para las tarjetas
+            photoCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.style.animationFillMode = 'forwards';
+            });
+            
+            // Verificar estado de la música cada 5 segundos
+            setInterval(() => {
+                if (audio.paused && isPlaying) {
+                    audio.play().catch(() => {
+                        isPlaying = false;
+                        playButton.innerHTML = '<i class="fas fa-play"></i>';
+                    });
+                }
+            }, 5000);
+        });
+        
+        // Asegurar que todas las fotos tengan el mismo tamaño
+        function equalizePhotoHeights() {
+            if (isMobile) return;
+            
+            const photoContainers = document.querySelectorAll('.photo-container');
+            let maxHeight = 0;
+            
+            photoContainers.forEach(container => {
+                container.style.height = '';
+            });
+            
+            photoContainers.forEach(container => {
+                const height = container.offsetHeight;
+                if (height > maxHeight) {
+                    maxHeight = height;
+                }
+            });
+            
+            photoContainers.forEach(container => {
+                container.style.height = `${maxHeight}px`;
+            });
+        }
+        
+        // Precargar imágenes
+        function preloadImages() {
+            const imageUrls = [
+                "foto1.jpg",
+                "foto2.jpg",
+                "foto3.jpg",
+                "foto4.jpg",
+                "foto5.jpg",
+                "foto6.jpg",
+                "foto7.jpg",
+                "foto8.jpg"
+            ];
+            
+            imageUrls.forEach(url => {
+                const img = new Image();
+                img.src = url;
+                img.onload = () => {};
+                img.onerror = () => {
+                    console.log(`Error al cargar: ${url}`);
+                };
+            });
+        }
+        
+        // Inicializar todo cuando cargue la página
+        window.addEventListener('load', () => {
+            preloadImages();
+            equalizePhotoHeights();
+            
+            setTimeout(equalizePhotoHeights, 300);
+        });
+        
+        // Detectar cambios de tamaño
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                isMobile = window.innerWidth <= 768;
+                createStars();
+                if (!isMobile) {
+                    equalizePhotoHeights();
+                }
+            }, 250);
+        });
+        
+        // Forzar igualación de alturas después de que todo cargue
+        window.addEventListener('load', () => {
+            setTimeout(equalizePhotoHeights, 1000);
+        });
+        
+        // Intentar reproducir música cuando la página gane foco
+        window.addEventListener('focus', function() {
+            const audio = document.getElementById('birthdaySong');
+            const playButton = document.getElementById('playButton');
+            
+            if (!audio.paused) return;
+            
+            audio.play().then(() => {
+                playButton.innerHTML = '<i class="fas fa-music"></i>';
+            }).catch(() => {});
+        });
+    </script>
+</body>
+</html>
